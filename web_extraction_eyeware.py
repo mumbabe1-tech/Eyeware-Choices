@@ -35,15 +35,23 @@ def scrape_site(driver, url, vendor, filename):
         links = driver.find_elements(By.TAG_NAME, "a")
         data = []
 
-        for link in links:
-            text = link.text.strip()
-            href = link.get_attribute("href")
+for link in links:
+    text = link.text.strip()              # Get the visible text of the link and remove extra spaces
+    href = link.get_attribute("href")     # Extract the actual URL the link points to
 
-            if text and href:
-                data.append({"vendor": vendor, "text": text, "url": href})
+    if text and href:                     # Only save the link if both text and URL 
+        data.append({
+            "vendor": vendor,             # Add the vendor name (e.g., FramesDirect)
+            "text": text,                 # The link text (e.g., product name)
+            "url": href                   # The link URL
+        })
 
-        pd.DataFrame(data).to_csv(filename, index=False)
-        print(f"Saved {len(data)} items for {vendor}")
+# Convert the collected data into a CSV file
+pd.DataFrame(data).to_csv(filename, index=False)
+
+# Print confirmation of how many items were saved
+print(f"Saved {len(data)} items for {vendor}")
+
 
     except Exception as e:
         # --- SPECIAL CASE: EYEBUYDIRECT ---
